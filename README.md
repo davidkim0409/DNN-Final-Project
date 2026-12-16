@@ -136,7 +136,8 @@ A small run of the real pipeline (~2 min on an RTX 3090): PixArt-α generates 4 
 original model and the trained UCE and ESD-x edits, at FP16, W8, W4-g128 and 30% pruning (48 images). The
 detector then scores the images and the grid script draws them. `ECQ_OUT` sends everything to `outputs/demo/`,
 so the run starts from scratch instead of reusing the main cache. The edits are loaded from `outputs/edits/`,
-so nothing is trained. The first two commands are the same scripts as the full pipeline.
+so nothing is trained if the main grid has run. On a fresh clone (no `outputs/`), the first command creates them:
+UCE takes about a second, ESD-x trains for about 30 minutes on PixArt-α (add `--methods uce` to skip it). The first two commands are the same scripts as the full pipeline.
 ```bash
 source .venv/bin/activate
 export ECQ_OUT=outputs/demo && rm -rf outputs/demo
