@@ -1,0 +1,8 @@
+# Edit-strength ablation (SD 1.4): does a weaker / stronger ESD-x edit change how it survives compression?
+# The LLM-unlearning result says small weight edits are undone by quantization; the edit size is varied
+# through the learning rate (configs/methods.yaml), everything else fixed.
+name: ablation
+models: [sd14]
+concepts: [vangogh, parachute]
+methods: [esdx_weak, esdx_strong]
+compressions: [fp16, w8, w4g128, w4, pl30]

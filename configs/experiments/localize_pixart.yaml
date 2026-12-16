@@ -1,0 +1,9 @@
+# Localization (pixart, Van Gogh): is the recovery caused by compressing the edited cross-attention K/V
+# (UCE's edit) or the rest of the network? -xkv = all but attn2.to_k/to_v, -kv = only those.
+# Concept prompts only: neighbors / COCO are not needed for this question.
+name: localize_pixart
+models: [pixart]
+concepts: [vangogh]
+methods: [uce, esdx]
+compressions: [w4g128-xkv, w4g128-kv]
+promptsets: {neighbors: [], coco: []}

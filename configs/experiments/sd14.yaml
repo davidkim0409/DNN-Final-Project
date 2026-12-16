@@ -1,0 +1,6 @@
+# Main grid, first model family: SD 1.4, 2 concepts, {orig, UCE, ESD-x} x 9 compression levels.
+name: sd14
+models: [sd14]
+concepts: [vangogh, parachute]
+methods: [uce, esdx]
+compressions: [fp16, w8, w4g128, pl30, pl50, w4, w3g128, pl10, pl20]   # run in this order

@@ -1,0 +1,8 @@
+# FID / KID (sd14, Van Gogh edits): 2,000 COCO captions, scored against 2,000 real COCO val2014 images
+# by scripts/fid.py (evaluate.py skips these cells).
+name: fid_sd14
+models: [sd14]
+concepts: [vangogh]
+methods: [uce, esdx]
+compressions: [fp16, w4g128, pl30]
+promptsets: {concept: [], neighbors: [], coco: [], coco_fid: [0]}

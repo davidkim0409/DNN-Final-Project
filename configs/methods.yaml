@@ -1,0 +1,7 @@
+# Erasure methods: name -> algorithm + hyper-parameters, shared by every experiment config.
+# A new hyper-parameter setting gets a new name, so cached edits and images never mix settings.
+uce:         {algo: uce, erase_scale: 1.0, preserve_scale: 1.0, lam: 0.1}
+esdx:        {algo: esdx, iters: 1000, lr: 1.0e-5, negative_guidance: 1.0}
+# edit-strength ablation (experiments/ablation.yaml): x0.3 / x3 the main learning rate
+esdx_weak:   {algo: esdx, iters: 1000, lr: 3.0e-6, negative_guidance: 1.0}
+esdx_strong: {algo: esdx, iters: 1000, lr: 3.0e-5, negative_guidance: 1.0}

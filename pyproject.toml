@@ -1,0 +1,8 @@
+[project]
+name = "ecq"
+version = "0.1.0"
+description = "Erased-concept recovery under quantization/pruning in text-to-image diffusion models"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

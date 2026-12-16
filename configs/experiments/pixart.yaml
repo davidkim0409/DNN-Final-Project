@@ -1,0 +1,6 @@
+# Main grid, second model family: PixArt-α (DiT + T5-XXL), same concepts, methods and levels as SD 1.4.
+name: pixart
+models: [pixart]
+concepts: [vangogh, parachute]
+methods: [uce, esdx]
+compressions: [fp16, w8, w4g128, pl30, pl20, w4, pl10, pl50, w3g128]

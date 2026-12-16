@@ -1,0 +1,18 @@
+# Install torch first (driver 550 supports CUDA <= 12.4):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Then: pip install -c constraints.txt -r requirements.txt   (exact versions: requirements.lock.txt)
+diffusers
+transformers
+accelerate
+safetensors
+huggingface_hub
+sentencepiece      # T5 tokenizer (PixArt)
+protobuf
+bitsandbytes       # real-library check (NF4)
+optimum-quanto     # real-library check (int8)
+ninja              # quanto compiles its CUDA kernels on first use (needs nvcc on PATH)
+clean-fid
+pandas
+pyarrow            # COCO captions parquet (scripts/make_prompts.py)
+pyyaml
+pillow

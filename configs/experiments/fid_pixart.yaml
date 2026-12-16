@@ -1,0 +1,8 @@
+# FID / KID (pixart, Van Gogh edits): 2,000 COCO captions, scored against 2,000 real COCO val2014 images
+# by scripts/fid.py (evaluate.py skips these cells).
+name: fid_pixart
+models: [pixart]
+concepts: [vangogh]
+methods: [uce]
+compressions: [fp16, w4g128]
+promptsets: {concept: [], neighbors: [], coco: [], coco_fid: [0]}

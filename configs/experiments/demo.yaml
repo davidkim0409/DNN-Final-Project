@@ -1,0 +1,10 @@
+# Demo run (~2 min): PixArt-α, Van Gogh, the trained UCE and ESD-x edits (loaded from outputs/edits, no training),
+# 4 prompts x 1 seed at FP16 / W8 / W4-g128 / 30% pruning. Run it with ECQ_OUT=outputs/demo so it starts from an
+# empty folder instead of hitting the main cache.
+name: demo
+models: [pixart]
+concepts: [vangogh]
+methods: [uce, esdx]
+compressions: [fp16, w8, w4g128, pl30]
+promptsets: {concept: [0], neighbors: [], coco: []}
+limit: 4

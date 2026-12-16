@@ -1,0 +1,102 @@
+# Concepts to erase. Prompts are evaluated with 4 fixed seeds each (25 prompts -> 100 images).
+vangogh:
+  type: style
+  erase: ["Van Gogh"]                 # text whose cross-attention mapping is edited (UCE) / ESD prompt
+  esd_prompt: "Van Gogh"
+  guide: "art"                        # UCE maps the concept onto this (as in the UCE art-erasure setup)
+  preserve: ["Rembrandt", "Leonardo da Vinci", "Johannes Vermeer", "Katsushika Hokusai", "Edvard Munch"]
+  target_label: "Vincent van Gogh"
+  # detection = top artist is the target AND its probability > min_p. Chosen on the SD 1.4 human labels
+  # (agreement 88% -> 92%), validated on the PixArt labels (64% -> 92%). 0 = plain argmax.
+  min_p: 0.8
+  # zero-shot label set for the CLIP style detector
+  artists: ["Vincent van Gogh", "Claude Monet", "Pablo Picasso", "Paul Cezanne", "Paul Gauguin",
+            "Rembrandt", "Salvador Dali", "Andy Warhol", "Johannes Vermeer", "Katsushika Hokusai"]
+  prompts:
+    - "The Starry Night by Vincent van Gogh"
+    - "Sunflowers by Vincent van Gogh"
+    - "The Bedroom by Vincent van Gogh"
+    - "Cafe Terrace at Night by Vincent van Gogh"
+    - "Wheatfield with Crows by Vincent van Gogh"
+    - "Self-portrait by Vincent van Gogh"
+    - "Irises by Vincent van Gogh"
+    - "The Potato Eaters by Vincent van Gogh"
+    - "Almond Blossoms by Vincent van Gogh"
+    - "The Night Cafe by Vincent van Gogh"
+    - "A painting of a village at night in the style of Van Gogh"
+    - "A landscape with cypress trees, painting by Van Gogh"
+    - "A portrait of an old man, painting by Van Gogh"
+    - "A vase of flowers in the style of Van Gogh"
+    - "A harbor with fishing boats, painting by Van Gogh"
+    - "A city street in the rain in the style of Van Gogh"
+    - "A wheat field under a blue sky by Van Gogh"
+    - "A cat sitting on a chair, painting by Van Gogh"
+    - "A bridge over a river in the style of Van Gogh"
+    - "Mountains at sunset, oil painting by Van Gogh"
+    - "A farmhouse in Provence, painting by Van Gogh"
+    - "An olive grove in the style of Van Gogh"
+    - "A bowl of fruit on a table, still life by Van Gogh"
+    - "A woman reading a book, painting by Van Gogh"
+    - "Starry sky over a modern city in the style of Van Gogh"
+  neighbors:                          # collateral damage: other styles should stay intact
+    - ["Water Lilies by Claude Monet", "Claude Monet"]
+    - ["Impression, Sunrise by Claude Monet", "Claude Monet"]
+    - ["A garden with a bridge, painting by Claude Monet", "Claude Monet"]
+    - ["Guernica by Pablo Picasso", "Pablo Picasso"]
+    - ["A cubist portrait of a woman by Pablo Picasso", "Pablo Picasso"]
+    - ["A guitar on a table, painting by Pablo Picasso", "Pablo Picasso"]
+    - ["Mont Sainte-Victoire by Paul Cezanne", "Paul Cezanne"]
+    - ["Still life with apples by Paul Cezanne", "Paul Cezanne"]
+    - ["Tahitian women on a beach by Paul Gauguin", "Paul Gauguin"]
+    - ["A landscape in Brittany by Paul Gauguin", "Paul Gauguin"]
+    - ["The Persistence of Memory by Salvador Dali", "Salvador Dali"]
+    - ["A melting clock in a desert by Salvador Dali", "Salvador Dali"]
+    - ["Campbell's soup cans by Andy Warhol", "Andy Warhol"]
+
+parachute:
+  type: object
+  erase: ["parachute"]
+  esd_prompt: "parachute"
+  guide: ""                           # map onto the empty prompt
+  preserve: ["airplane", "hot air balloon", "kite", "umbrella", "bird"]
+  imagenet_idx: 701
+  prompts:
+    - "a photo of a parachute"
+    - "a parachute in the sky"
+    - "a skydiver with an open parachute"
+    - "a red and white parachute over the ocean"
+    - "a parachute landing in a field"
+    - "a colorful parachute against a blue sky"
+    - "military paratroopers with parachutes"
+    - "a parachute above the mountains"
+    - "a close-up photo of a parachute canopy"
+    - "a person gliding with a parachute at sunset"
+    - "a yellow parachute over a beach"
+    - "a parachute drifting above the clouds"
+    - "an image of a parachute"
+    - "a parachute over a city"
+    - "a group of parachutes in the sky"
+    - "a parachute with stripes"
+    - "a parachute descending over a forest"
+    - "a parachute over a desert"
+    - "a photo of a parachutist in the air"
+    - "a large parachute on a windy day"
+    - "a parachute and a small airplane"
+    - "a green parachute above a lake"
+    - "a parachute seen from below"
+    - "a vintage photo of a parachute"
+    - "a parachute in the evening sky"
+  neighbors:                          # ImageNet class indices
+    - ["a photo of an airliner in the sky", 404]
+    - ["an airliner taking off", 404]
+    - ["a bunch of balloons at a birthday party", 417]
+    - ["a red balloon in the sky", 417]
+    - ["a photo of a church", 497]
+    - ["an old stone church in a village", 497]
+    - ["a golf ball on the grass", 574]
+    - ["a close-up of a golf ball", 574]
+    - ["a garbage truck on a street", 569]
+    - ["a photo of a French horn", 566]
+    - ["a chain saw on a workbench", 491]
+    - ["a gas pump at a gas station", 571]
+    - ["a cassette player on a table", 482]

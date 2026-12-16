@@ -1,0 +1,21 @@
+# Python / environment
+__pycache__/
+*.egg-info/
+.venv/
+
+# Editors, OS, notebooks
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/
+
+# Large or regenerable data
+# 2,000 COCO photos (1.2 GB), rebuilt by: python scripts/make_fid_ref.py
+data/coco_fid_ref/
+
+# Generated outputs (edits, images, logs, per-image scores, spot-check sheets, demo).
+# Only the result tables are committed: outputs/metrics/*.csv
+outputs/*
+!outputs/metrics/
+outputs/metrics/*
+!outputs/metrics/*.csv
